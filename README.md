@@ -9,6 +9,8 @@ oracle-lens              # 列出全部字体
 oracle-lens nerd         # 搜索含有 "nerd" 的字体
 oracle-lens sarasa       # 搜索 sarasa 字体
 oracle-lens mono jetbrains   # 多个关键词取交集
+oracle-lens --version    # 显示版本
+oracle-lens --help       # 显示帮助
 ```
 
 有两个实现，输出等价，任选其一：
@@ -41,6 +43,18 @@ Python 版（树形文本）：
     ├ 样式: Regular, Bold, Bold Italic, Italic, ExtraLight, Light, SemiBold
     ├ 路径: /usr/share/fonts/jonz94-sarasa-fixed-sc-nerd-fonts/
     └ 语言: 德文 / 英文 / 法文 / 俄文 / 越南文 / 简体中文 / 粤语 / 等 195 种
+```
+
+## 安装（Debian / Ubuntu）
+
+```bash
+sudo apt install ./oracle-lens_0.1.0_all.deb
+```
+
+或直接从 Release 下载 `.deb`。自行构建：
+
+```bash
+dpkg-buildpackage -b -us -uc      # 产物在上一级目录
 ```
 
 ## 依赖

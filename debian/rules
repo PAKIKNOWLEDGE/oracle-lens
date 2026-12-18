@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+#
+# 不依赖 debhelper 的最小 debian/rules：只需要 dpkg-dev +
+# dpkg-buildpackage -b -us -uc 即可产出 deb。
+# 以后装了 debhelper，可以把下面换成 `%:\n\tdh $@` 并在 control
+# 的 Build-Depends 里加回 debhelper-compat (= 13)。
+
+PKG       := oracle-lens
+DESTDIR   := debian/$(PKG)
+VERSION   := $(shell dpkg-parsechangelog -S Version)
+ARCH      := all
+
+build:
+	# 纯脚本包，无需编译。
+
+binary: build
+	install -d $(DESTDIR)/usr/bin
+	install -m 0755 oracle-lens $(DESTDIR)/usr/bin/oracle-lens
+	install -d $(DESTDIR)/usr/share/doc/$(PKG)
+	install -m 0644 debian/copyright $(DESTDIR)/usr/share/doc/$(PKG)/copyright
+	install -d $(DESTDIR)/DEBIAN
+	dpkg-gencontrol -p$(PKG) -P$(DESTDIR)
+	dpkg-deb --build --root-owner-group $(DESTDIR) ../$(PKG)_$(VERSION)_$(ARCH).deb
+
+clean:
+	rm -rf $(DESTDIR) debian/files debian/*.substvars obj-*
+
+.PHONY: build binary clean

@@ -1,0 +1,17 @@
+Source: oracle-lens
+Section: utils
+Priority: optional
+Maintainer: PAKI KNOWLEDGE <2772962906@qq.com>
+Standards-Version: 4.7.0
+Homepage: https://github.com/PAKIKNOWLEDGE/oracle-lens
+Rules-Requires-Root: no
+
+Package: oracle-lens
+Architecture: all
+Depends: python3, fontconfig
+Description: font finder for the terminal, an alternative to fc-list | grep
+ Oracle Lens lists and searches the fonts installed on your system,
+ grouping them by family and showing style, path and language
+ information in a readable tree.
+ .
+ It is a self-contained Python 3 script that reads data from fc-list.
